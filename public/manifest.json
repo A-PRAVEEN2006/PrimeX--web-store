@@ -1,0 +1,17 @@
+{
+  "name": "PRIME X | Application Suite",
+  "short_name": "PRIME X",
+  "description": "High-fidelity AI vision, health intelligence, and decentralized security applications.",
+  "start_url": "/index.html?expanded=true",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#ff1e1e",
+  "icons": [
+    {
+      "src": "/prime_x_favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

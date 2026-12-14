@@ -6,16 +6,16 @@ export function initParticles() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
 
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(1); // Optimized for lower GPU usage
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
 
     camera.position.z = 50;
 
     // Create Particles (Grudge / Ash)
     const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = 300;
+    const particlesCount = 150;
     
     const posArray = new Float32Array(particlesCount * 3);
     const colorArray = new Float32Array(particlesCount * 3);
@@ -58,22 +58,23 @@ export function initParticles() {
         mouseY = e.clientY / window.innerHeight - 0.5;
     });
 
-    // Animation Loop
-    const clock = new THREE.Clock();
+    // Animation Loop (uses performance.now() for zero Three.js deprecation warnings)
+    const startTime = performance.now() * 0.001;
 
     const animate = () => {
-        const elapsedTime = clock.getElapsedTime();
+        requestAnimationFrame(animate);
+        if (document.hidden) return;
+        const elapsedTime = performance.now() * 0.001 - startTime;
         
         // Slow rotation and upward drift
         particlesMesh.rotation.y = elapsedTime * 0.05;
         particlesMesh.rotation.x = elapsedTime * 0.02;
         
-        // Dynamic jitter / grudge feeling based on mouse
+        // Dynamic subtle parallax based on mouse
         particlesMesh.position.x += (mouseX * 5 - particlesMesh.position.x) * 0.05;
         particlesMesh.position.y += (-mouseY * 5 - particlesMesh.position.y) * 0.05;
 
         renderer.render(scene, camera);
-        requestAnimationFrame(animate);
     };
 
     animate();

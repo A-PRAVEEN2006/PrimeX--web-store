@@ -16,7 +16,7 @@ FoodLens streamlines the process of monitoring macros and micro-nutrients, repla
 ## Technical Specifications
 
 - **Deployment Platform**: Android (APK)
-- **Application Size**: ~96MB
+- **Application Size**: ~82MB
 - **AI Engine**: Google AGI Food Model
 - **Connectivity**: Online Mode (Requires connection for nutritional database synchronization)
 

@@ -7,108 +7,67 @@
     content="upgrade-insecure-requests; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; script-src 'self' 'unsafe-inline' 'unsafe-eval';" />
   <meta name="referrer" content="no-referrer" />
   <link rel="icon" type="image/png" href="/prime_x_favicon.png" />
+  <link rel="apple-touch-icon" href="/prime_x_favicon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff1e1e" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MALEVOLENT SHRINE | Prime X</title>
+  <title>PRIME X | AI &amp; Security Application Suite</title>
   <meta name="description"
-    content="PRIME X - Ryomen Sukuna's Absolute Domain. The ultimate hub for AuraMax-Zenith, FoodLens, and PsiRa." />
+    content="PRIME X — High-fidelity AI vision, health intelligence, and decentralized security applications. Free, ad-free, and engineered for performance." />
+  <meta property="og:title" content="PRIME X | AI &amp; Security Application Suite" />
+  <meta property="og:description" content="Explore AuraMax-Zenith, FoodLens, and PsiRa — premium Android applications built with zero ads and zero cost." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/prime_x_favicon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/index.css" />
 </head>
 
 <body class="shrine-dimmed">
-  <!-- Custom Slash Cursor -->
-  <div id="slash-cursor"></div>
+  <!-- 60fps Canvas 2D Cinematic Intro Backdrop -->
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
 
-  <!-- Peaceful Blue Sky & Floating Clouds -->
-  <div id="intro-sky">
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
+  <!-- Subtle Intro Seal Prompt -->
+  <div class="intro-seal-prompt" id="intro-seal-prompt" aria-hidden="true">
+    <span class="intro-prompt-badge">PRIME X</span>
+    <p class="intro-prompt-text">Pull the seal to enter</p>
   </div>
 
-  <div id="spider-container">
-    <div class="spider-silk"></div>
-    
-    <!-- Main Spider (realistic dark brown/grey) -->
-    <div class="spider">
-      <div class="spider-svg-wrapper">
-        <svg width="60" height="60" viewBox="0 0 100 100" class="spider-svg">
-          <!-- Body -->
-          <ellipse cx="50" cy="65" rx="18" ry="22" fill="#2d221c" stroke="#1c1410" stroke-width="1.5" /> <!-- Abdomen -->
-          <circle cx="50" cy="40" r="12" fill="#3d3028" stroke="#1c1410" stroke-width="1.5" /> <!-- Cephalothorax -->
-          
-          <!-- Eyes -->
-          <circle cx="46" cy="38" r="1.5" fill="#000" />
-          <circle cx="54" cy="38" r="1.5" fill="#000" />
-          <circle cx="48" cy="43" r="1.2" fill="#000" />
-          <circle cx="52" cy="43" r="1.2" fill="#000" />
-
-          <!-- Legs -->
-          <g stroke="#3d3028" stroke-width="3" fill="none" class="legs-group">
-            <!-- Left legs -->
-            <path d="M40,40 Q20,20 5,45" class="leg" />
-            <path d="M38,45 Q15,40 5,65" class="leg alt" />
-            <path d="M38,55 Q15,70 10,85" class="leg" />
-            <path d="M42,65 Q30,85 35,95" class="leg alt" />
-            
-            <!-- Right legs -->
-            <path d="M60,40 Q80,20 95,45" class="leg alt" />
-            <path d="M62,45 Q85,40 95,65" class="leg" />
-            <path d="M62,55 Q85,70 90,85" class="leg alt" />
-            <path d="M58,65 Q70,85 65,95" class="leg" />
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Dynamic Grass & Flowers Container -->
-    <div class="intro-grass-flowers"></div>
-
-    <!-- Fire Burning Canvas Overlay -->
-    <canvas id="fire-canvas"></canvas>
-  </div>
-
-  <!-- Initial Red Flash -->
-  <div class="intro-red-flash" id="intro-flash"></div>
-
-  <!-- Domain Background -->
+  <!-- Clean Architectural Obsidian Backdrop -->
   <div class="domain-bg-container" id="domain-bg">
-    <!-- Three.js Particles -->
-    <canvas id="bg-particles"></canvas>
-    <!-- The Video Animation -->
-    <video id="domain-video" preload="none" playsinline class="domain-video-element"></video>
-    
-    <!-- The Still Image (Shown after video) -->
-    <div class="domain-img-wrapper" id="domain-wrapper" style="opacity: 0; transition: opacity 1.5s;">
-      <!-- Burning Sun -->
-      <div id="burning-sun" class="burning-sun"></div>
-      
-      <img src="/domain_bg_updated.jpg" alt="Malevolent Shrine" class="domain-img base-img" id="shrine-img" />
-      <img src="/domain_bg_updated.jpg" alt="Malevolent Shrine" class="domain-img reflection-img" id="shrine-reflection" />
-      
-      <!-- Sukuna Shadow -->
-      <img src="/sukuna_pose.png" id="sukuna-shadow" class="sukuna-shadow" />
+    <canvas id="bg-particles" aria-hidden="true"></canvas>
+    <div class="domain-img-wrapper" id="domain-wrapper">
+      <img src="/domain_bg_updated.jpg" alt="" aria-hidden="true" class="domain-img base-img" id="shrine-img" />
     </div>
-    
-    <!-- Visual Targets for Slashing -->
-    <div id="target-left" class="cut-target left"></div>
-    <div id="target-right" class="cut-target right"></div>
-    
     <div class="domain-overlay"></div>
   </div>
 
-
-  <!-- Pull Rope Interaction -->
-  <div class="pull-rope-container hidden-pull" id="pull-rope" style="transition: transform 2s ease, opacity 2s ease;">
-    <div class="rope"></div>
+  <!-- Interactive Pull Seal -->
+  <div class="pull-rope-container hidden-pull" id="pull-rope" role="button" tabindex="0" aria-label="Pull seal to enter PRIME X">
+    <div class="rope">
+      <svg class="rope-svg" width="100%" height="100%" viewBox="0 0 40 400" preserveAspectRatio="none">
+        <path class="rope-path-shadow" d="M20 0 Q20 200 20 400" stroke="rgba(0,0,0,0.75)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path class="rope-path" d="M20 0 Q20 200 20 400" stroke="#1d1410" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path class="rope-braid" d="M20 0 Q20 200 20 400" stroke="#ff1e1e" stroke-width="5" stroke-dasharray="10 8" fill="none" opacity="0.35"/>
+      </svg>
+      <div class="talisman talisman-1" style="top: 100px; left: 12px;">
+        <span class="talisman-text">祓</span>
+      </div>
+      <div class="talisman talisman-2" style="top: 230px; right: 12px;">
+        <span class="talisman-text">封</span>
+      </div>
+    </div>
     <div class="cursed-eye">
       <div class="eye-glow"></div>
       <div class="eye-sclera">
         <div class="eye-iris">
           <div class="eye-pupil"></div>
         </div>
+        <div class="eyelid eyelid-top"></div>
+        <div class="eyelid eyelid-bottom"></div>
+        <div class="eye-capillaries"></div>
       </div>
     </div>
   </div>
@@ -118,41 +77,70 @@
       <div class="logo">
         <img src="/prime_x_sukuna_logo.png" alt="PRIME X Logo" class="main-logo-img" />
       </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
       <div class="nav-links">
-        <a href="#apps">Domain</a>
+        <a href="#apps">Apps</a>
         <a href="#about">Philosophy</a>
-        <a href="/portfolio.html">Professional Portfolio</a>
-        <a href="#apps" class="btn-primary mini">Conquer</a>
-
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="#apps" class="btn-primary mini">Explore Suite</a>
       </div>
     </nav>
 
     <main id="main-content">
       <section class="hero">
         <div class="hero-content">
-          <h1><span class="gradient-text-alt">MALEVOLENT</span> SHRINE</h1>
-          <p>Step into the absolute domain. Thousands of invisible slashes, one perfect experience. 
-            High-fidelity premium applications, granted free to those who seek absolute technical superiority.</p>
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>PRIME X &bull; AI &amp; SECURITY STUDIO</span>
+          </div>
+          <h1>Precision <span class="gradient-text-alt">AI &amp; Security</span> Software</h1>
+          <p>Next-generation AI vision, nutritional intelligence, and zero-trace security.
+            High-fidelity Android applications, engineered without compromise and released free to everyone.</p>
           <div class="hero-btns">
-            <a href="#apps" class="btn-primary ripple">Expand Domain</a>
+            <a href="#apps" class="btn-primary ripple">Explore Suite</a>
+            <a href="/portfolio.html" class="btn-secondary ripple">Praveen's Portfolio</a>
+          </div>
+          <div class="hero-trust-strip" aria-label="Studio principles">
+            <div class="trust-item">
+              <span class="trust-check">&#10003;</span>
+              <span>Zero Ads</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <span class="trust-check">&#10003;</span>
+              <span>Free &amp; Open</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <span class="trust-check">&#10003;</span>
+              <span>Privacy-First</span>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="apps" class="apps-section">
-        <h2 class="section-title">The Pantheon of Apps</h2>
+        <div class="section-header">
+          <span class="section-kicker">Flagship Releases</span>
+          <h2 class="section-title">The Application Suite</h2>
+        </div>
         <div class="premium-apps-container">
-          <!-- Featured App (AuraMax) -->
+          <!-- Featured App (AuraMax-Zenith) -->
           <div class="premium-app-card featured-app">
             <div class="premium-card-glow"></div>
             <div class="premium-app-visual">
               <img src="/auramax.png" alt="AuraMax-Zenith" />
             </div>
             <div class="premium-app-content">
-              <span class="premium-category">AI Beauty & Vision</span>
+              <div class="app-pill-row">
+                <span class="premium-category">AI Beauty &amp; Vision</span>
+                <span class="app-platform-pill">Android APK</span>
+              </div>
               <h3 class="premium-app-title">AuraMax-Zenith</h3>
-              <p class="premium-app-desc">A divine mapping ritual. Look upon yourself and witness perfection. This premium diagnostic technique is yours without price—a binding vow for the worthy.</p>
-              <a href="/auramax.html" class="premium-app-link"><span>Explore Ritual</span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+              <p class="premium-app-desc">Precision facial topology mapping and symmetry diagnostics powered by deep-learning vision models. Zero ads, zero paywalls.</p>
+              <a href="/auramax.html" class="premium-app-link"><span>Explore App</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
             </div>
           </div>
 
@@ -164,10 +152,13 @@
                 <img src="/foodlens.png" alt="FoodLens" />
               </div>
               <div class="premium-app-content">
-                <span class="premium-category">Health & AI</span>
+                <div class="app-pill-row">
+                  <span class="premium-category">Health &amp; AI</span>
+                  <span class="app-platform-pill">Android APK</span>
+                </div>
                 <h3 class="premium-app-title">FoodLens</h3>
-                <p class="premium-app-desc">Feast or be feasted upon. Decrypt the metabolic essence of your prey with divine AI. A premium artifact offered free to ensure your vessel remains refined.</p>
-                <a href="/foodlens.html" class="premium-app-link"><span>Explore Ritual</span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                <p class="premium-app-desc">Instant meal recognition and macro-nutrient breakdown powered by Google AGI food models. Built to keep your nutrition effortless.</p>
+                <a href="/foodlens.html" class="premium-app-link"><span>Explore App</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
               </div>
             </div>
 
@@ -178,10 +169,13 @@
                 <img src="/psira.png" alt="PsiRa" />
               </div>
               <div class="premium-app-content">
-                <span class="premium-category">Stealth Security</span>
+                <div class="app-pill-row">
+                  <span class="premium-category">Stealth Security</span>
+                  <span class="app-platform-pill">Android APK</span>
+                </div>
                 <h3 class="premium-app-title">PsiRa</h3>
-                <p class="premium-app-desc">Move in the shadows where even the gods cannot trace you. Absolute encryption for the master of the night. This premium shadow-protocol is granted at zero cost.</p>
-                <a href="/psira.html" class="premium-app-link"><span>Explore Ritual</span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                <p class="premium-app-desc">Decentralized peer-to-peer messaging with end-to-end shadow encryption and ephemeral data dissolution. Privacy without compromise.</p>
+                <a href="/psira.html" class="premium-app-link"><span>Explore App</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
               </div>
             </div>
           </div>
@@ -190,53 +184,65 @@
 
       <section id="about" class="about-section">
         <div class="about-content premium-about-card">
-          <h2 class="section-title glitch-text" data-text="The Architect of the Domain">The Architect of the Domain</h2>
+          <span class="section-kicker">Engineering Philosophy</span>
+          <h2 class="section-title">Built for Speed, Privacy &amp; Access</h2>
           <p class="about-text">
-            "In this absolute domain, only the strongest code survives. I do not just build—I evolve technical landscapes through superior logic and refined digital techniques."
+            "Software should empower the user without compromising their privacy or their wallet. Every PRIME X release is engineered for speed, security, and zero-cost access."
           </p>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <h3>Zero-Cost Access</h3>
+              <p>Every flagship release ships completely free with zero ads, zero trackers, and zero paywalls.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>Privacy-First Core</h3>
+              <p>Minimal telemetry and decentralized encryption patterns keep user data strictly under user control.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>High-Craft Performance</h3>
+              <p>Lean native-grade architectures and optimized AI inference pipelines for responsive mobile execution.</p>
+            </div>
+          </div>
         </div>
       </section>
-
-
-
-
-
     </main>
-
-    <!-- App Landing Pages handled by separate tabs now -->
-
 
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-logo">PRIME X</div>
         <div class="socials">
-          <a href="mailto:anbuselvan1613@gmail.com">Summon Support (anbuselvan1613@gmail.com)</a>
-          <a href="#">Rituals</a>
+          <a href="mailto:anbuselvan1613@gmail.com">Contact Support</a>
+          <a href="https://github.com/A-PRAVEEN2006" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/portfolio.html">Portfolio</a>
         </div>
       </div>
-
-      <div class="music-attribution">
-        Audio: "Sukuna OST" by Kevin MacLeod / Various Artists
-      </div>
-      <p class="copyright">&copy; 2026 The Malevolent Entity. All rights reserved.</p>
+      <p class="copyright">&copy; 2026 PRIME X. All rights reserved.</p>
     </footer>
   </div>
-  
-  <div class="expansion-flash" id="flash"></div>
+
+  <!-- Skip Intro Button (visible during intro sequence) -->
+  <button id="skip-intro-btn" class="skip-intro-btn" type="button" aria-label="Skip intro animation">
+    Skip Intro
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+  </button>
+
+  <!-- Floating HUD Controls (visible when domain is active) -->
+  <div class="hud-controls" id="hud-controls">
+    <button id="audio-toggle-btn" class="hud-btn" type="button" aria-label="Toggle audio" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      <span>Audio On</span>
+    </button>
+    <button id="replay-intro-btn" class="hud-btn" type="button" aria-label="Replay intro sequence">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      <span>Replay Intro</span>
+    </button>
+  </div>
 
   <!-- Page Transition Slices -->
   <div class="page-slice page-slice-top"></div>
   <div class="page-slice page-slice-bottom"></div>
 
-  <!-- Water Reflection Filter -->
-  <svg style="position: absolute; width: 0; height: 0;">
-    <filter id="water-filter">
-      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.05" numOctaves="1" result="noise"></feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="B" />
-    </filter>
-  </svg>
-
-  <script type="module" src="/main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
 </body>
 
 </html>

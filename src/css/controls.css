@@ -1,0 +1,184 @@
+/* Floating HUD Controls (Audio & Replay Intro) & Skip Intro */
+.skip-intro-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10002;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  background: rgba(12, 12, 14, 0.85);
+  color: var(--accent, #f2eadf);
+  border: 1px solid rgba(255, 30, 30, 0.5);
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 30, 30, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, opacity 0.4s ease;
+}
+
+.skip-intro-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 30, 30, 0.18);
+  border-color: #ff1e1e;
+}
+
+body.domain-active .skip-intro-btn,
+body.domain-video-playing .skip-intro-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Floating Bottom-Right Controls */
+.hud-controls {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body.domain-active .hud-controls {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  background: rgba(12, 12, 16, 0.78);
+  color: var(--accent, #f2eadf);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.hud-btn:hover {
+  border-color: rgba(255, 30, 30, 0.65);
+  background: rgba(255, 30, 30, 0.14);
+  transform: translateY(-2px);
+}
+
+.hud-btn.muted {
+  color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* App Page Version Badges & Technical Specs */
+.app-meta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.app-version-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 30, 30, 0.12);
+  border: 1px solid rgba(255, 30, 30, 0.4);
+  color: #ff6b6b;
+}
+
+.app-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.app-spec-item {
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.app-spec-item:hover {
+  border-color: rgba(255, 30, 30, 0.4);
+  transform: translateY(-2px);
+}
+
+.app-spec-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+}
+
+.app-spec-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #bg-particles,
+  #fire-canvas,
+  #slash-cursor {
+    display: none !important;
+  }
+
+  body {
+    cursor: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .skip-intro-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.78rem;
+  }
+
+  .hud-controls {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .hud-btn span {
+    display: none;
+  }
+}
