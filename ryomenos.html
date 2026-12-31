@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RyomenOS | PRIME X</title>
+  <meta name="description" content="RyomenOS v0.3.0 — From-scratch Rust x86_64 operating system uniting Linux, Windows, and macOS design pillars in one 128 MiB hybrid BIOS+UEFI disk image." />
+  <meta property="og:title" content="RyomenOS | PRIME X" />
+  <meta property="og:description" content="From-scratch Rust x86_64 OS with A/B boot rollback, Ed25519 + SHA-256 updates, verified TLS 1.3 X.509 networking, Control Center, Spotlight, and Ring 3 ELF apps." />
+  <meta property="og:image" content="/prime_x_sukuna_logo.png" />
+  <link rel="icon" type="image/png" href="/prime_x_favicon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff1e1e" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/index.css">
+</head>
+<body class="app-page-body">
+  <div class="app-page-container reveal visible">
+    <a href="/index.html?expanded=true" class="back-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Return to PRIME X
+    </a>
+
+    <div class="app-page-header">
+      <img src="/prime_x_sukuna_logo.png" alt="RyomenOS Icon" class="app-page-icon" />
+      <h1 class="gradient-text-alt">RyomenOS</h1>
+      <div class="app-meta-row">
+        <span class="category">Operating System</span>
+        <span class="app-version-badge">v0.3.0 &bull; Hybrid BIOS+UEFI Image (3.6 MB zip / 128 MiB raw)</span>
+      </div>
+    </div>
+
+    <div class="app-page-content">
+      <h2>Vision &amp; Architecture</h2>
+      <p><strong>RyomenOS</strong> is a from-scratch <code>#![no_std]</code> Rust <code>x86_64</code> operating system engineered to unite the strongest qualities of <strong>Linux</strong> (modular introspection, scripting, and efficiency), <strong>Windows</strong> (desktop usability, broad hardware drivers, and stable Ring 3 ABI), and <strong>macOS</strong> (refined UI polish, verified TLS trust, and smart power management) inside a single hybrid BIOS + UEFI disk image (<code>ryomenos.img</code>).</p>
+
+      <div class="app-specs-grid">
+        <div class="app-spec-item">
+          <span class="app-spec-label">Platform</span>
+          <span class="app-spec-value">x86_64 (BIOS &amp; UEFI)</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Version</span>
+          <span class="app-spec-value">v0.3.0 (3.6 MB zip)</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Kernel Stack</span>
+          <span class="app-spec-value">Rust #![no_std] + Ring 3 ELF</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Security</span>
+          <span class="app-spec-value">Ed25519 + SHA-256 + TLS 1.3</span>
+        </div>
+      </div>
+
+      <h2>Core Subsystems &amp; Highlights</h2>
+      <div class="feature-bullets">
+        <div class="bullet-item"><strong>1. Hybrid A/B Boot &amp; Auto-Rollback:</strong> 128 MiB GPT disk with <code>EFI_SYS</code>, <code>BIOS_BOOT</code>, redundant CRC32 <code>BOOT_CTRL</code>, <code>RYOMEN_A</code> / <code>RYOMEN_B</code> slots, and <code>RYOMEN_DATA</code>. Both UEFI and real-mode BIOS bootloaders automatically roll back after failed boot attempts (<code>tries: 3 &rarr; 0</code>).</div>
+        <div class="bullet-item"><strong>2. Windows-Style In-OS Update Engine:</strong> Non-blocking background update worker featuring Ed25519 manifest signature pinning, SHA-256 digest verification, anti-rollback version protection, Ring 3 app backup/restore (<code>/apps/prev/</code>), live System Settings progress, <code>update</code> CLI, and <code>/proc/update</code>.</div>
+        <div class="bullet-item"><strong>3. Verified TLS 1.3 X.509 Networking:</strong> Built on <code>smoltcp</code> + vendored <code>embedded-tls 0.17.0</code> with custom <code>RyomenTlsVerifier</code> performing full intermediate chain validation, RFC 6125 hostname checks, RTC validity checks, bundled root CAs (plus optional <code>/etc/ssl/ca.der</code>), and RFC 8446 <code>CertificateVerify</code> (ECDSA P-256, Ed25519, RSA-PSS / PKCS#1 v1.5).</div>
+        <div class="bullet-item"><strong>4. Adaptive Performance Modes:</strong> Single OS image auto-selects <strong>Lite</strong>, <strong>Balanced</strong>, or <strong>Full</strong> mode based on hardware RAM/CPU, with manual override in System Settings and Control Center. Gates shadows, glass blur, anti-aliased tooltips, and redraw cadence.</div>
+        <div class="bullet-item"><strong>5. macOS-Style Desktop Chrome:</strong> Layered <code>tiny-skia</code> vector icons across Dock, Finder, and Settings sidebar; glassmorphic <strong>Control Center</strong> popover (network tile, blur toggle, volume slider, 4 themes, Performance Mode, Reboot/Shutdown); persistent 24-entry <strong>Notification Center</strong> drawer; <strong>Spotlight</strong> quick launcher (<code>Ctrl+Space</code> / <code>Alt+Space</code>) indexing apps, files, DOOM 3D, and all 7 Settings tabs; and anti-aliased traffic-light hover glyphs.</div>
+        <div class="bullet-item"><strong>6. Broad Hardware &amp; Storage Drivers:</strong> VirtIO-Blk DMA, AHCI, NVMe, ATA PIO, FAT32 VFS, Intel e1000 &amp; Realtek RTL8169 networking, xHCI USB + HID hub/keyboard/mouse, ACPI/APIC, GDT/IDT, syscall layer, and RScript automation.</div>
+        <div class="bullet-item"><strong>7. Built-In Ring 3 .ELF Apps:</strong> Native userspace suite including <code>calc</code>, <code>clock</code>, <code>doom</code>, <code>imgview</code>, <code>mdview</code>, <code>psira</code>, <code>sysinfo</code> (Activity Monitor), and <code>web</code> (native browser).</div>
+      </div>
+
+      <h2>Verification Status (v0.3.0)</h2>
+      <div class="premium-notice" style="margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; border-left: 3px solid #ff1e1e; background: rgba(255, 30, 30, 0.06); color: #cbd5e1;">
+        Latest build verified on <strong>2026-12-31</strong>: UEFI selftests <strong>23/23 passed</strong>, BIOS selftests <strong>23/23 passed</strong>, negative-security update suite <strong>4/4 passed</strong> (tampered manifest, bad SHA-256, and downgrade rejection), <code>ryomen-common</code> 3/3 passed, and <code>ryomen-runner</code> 4/4 passed.
+      </div>
+
+      <div class="app-page-actions">
+        <a href="/downloads/ryomenos-v0.3.0.img.zip" download="ryomenos-v0.3.0.img.zip" class="btn-primary ripple download-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+          Download Latest Image (.img.zip &bull; 3.6 MB)
+        </a>
+        <a href="https://github.com/A-PRAVEEN2006" target="_blank" rel="noopener noreferrer" class="btn-secondary ripple github-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          PRIME X GitHub
+        </a>
+      </div>
+
+      <p style="margin-top: 1.5rem; font-size: 0.92rem; color: #94a3b8;">Extract <code>ryomenos.img</code> (128 MiB) from the zip archive and boot it in QEMU (<code>-display sdl -drive file=ryomenos.img,if=virtio,format=raw</code>) for either BIOS or UEFI firmware.</p>
+    </div>
+  </div>
+  <script type="module" src="/src/js/app-page.js"></script>
+</body>
+</html>

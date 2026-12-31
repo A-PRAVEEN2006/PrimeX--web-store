@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirro | PRIME X</title>
+  <meta name="description" content="Mirro — Fast, native Rust Android mirroring and control desktop app for Windows, macOS, and Linux, built with egui (eframe + wgpu), tokio, and openh264." />
+  <meta property="og:title" content="Mirro | PRIME X" />
+  <meta property="og:description" content="Cross-platform native Rust Android screen mirroring and control with wireless QR pairing and ultra-low latency." />
+  <meta property="og:image" content="/mirro.png" />
+  <link rel="icon" type="image/png" href="/prime_x_favicon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff1e1e" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/index.css">
+</head>
+<body class="app-page-body">
+  <div class="app-page-container reveal visible">
+    <a href="/index.html?expanded=true" class="back-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Return to PRIME X
+    </a>
+
+    <div class="app-page-header">
+      <img src="/mirro.png" alt="Mirro Icon" class="app-page-icon" />
+      <h1 class="gradient-text-alt">Mirro</h1>
+      <div class="app-meta-row">
+        <span class="category">Desktop Utility</span>
+        <span class="app-version-badge">v0.1.0 &bull; Windows / macOS / Linux (11.8 MB .exe)</span>
+      </div>
+    </div>
+
+    <div class="app-page-content">
+      <h2>How It Works</h2>
+      <p><strong>Mirro</strong> is a fast, native Rust Android mirroring and control desktop application for <strong>Windows, macOS, and Linux (Ubuntu)</strong>. Powered by <code>egui</code> (<code>eframe</code> + <code>wgpu</code>), <code>tokio</code>, and <code>openh264</code>, it delivers crisp, low-latency phone mirroring inside an Apple HIG-inspired interface with floating Liquid Glass controls.</p>
+
+      <div class="app-specs-grid">
+        <div class="app-spec-item">
+          <span class="app-spec-label">Platforms</span>
+          <span class="app-spec-value">Windows, macOS, Linux</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Binary Size</span>
+          <span class="app-spec-value">11.8 MB (mirro.exe)</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Engine</span>
+          <span class="app-spec-value">Rust + OpenH264 + tokio</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">UI Framework</span>
+          <span class="app-spec-value">egui (eframe + wgpu)</span>
+        </div>
+      </div>
+
+      <div class="feature-bullets">
+        <div class="bullet-item"><strong>1. USB &amp; Wireless QR Pairing:</strong> Connect via USB for lowest latency or pair over Wi-Fi on Android 11+ using the built-in Wireless QR Code generator with automatic reconnect.</div>
+        <div class="bullet-item"><strong>2. Apple HIG-Inspired Native UI:</strong> Dark/Light themes, floating Liquid Glass dock, Minimalist mode, detached borderless draggable mirror window, and integrated Settings &amp; Diagnostics.</div>
+        <div class="bullet-item"><strong>3. Clean Async Rust Core:</strong> Modular <code>mirro-core</code> crate handling ADB, scrcpy control, pairing, profiles, runtime management, OpenH264 decoding, and input keymapping.</div>
+        <div class="bullet-item"><strong>4. Cross-Platform CI Builds:</strong> Automated GitHub Actions builds for Windows x64, macOS <code>.app</code>, and Ubuntu <code>.deb</code> packages.</div>
+      </div>
+
+      <div class="premium-notice" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid #ff1e1e; background: rgba(255, 30, 30, 0.06); color: #cbd5e1;">
+        Quick prerequisite on Windows: install <code>scrcpy</code> &amp; ADB once via <code>winget install --id Genymobile.scrcpy -e</code>, then run <code>mirro.exe</code>.
+      </div>
+
+      <div class="app-page-actions">
+        <a href="/downloads/mirro.exe" download="mirro.exe" class="btn-primary ripple download-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+          Download mirro.exe (11.8 MB)
+        </a>
+        <a href="https://github.com/A-PRAVEEN2006/mirro" target="_blank" rel="noopener noreferrer" class="btn-secondary ripple github-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/js/app-page.js"></script>
+</body>
+</html>

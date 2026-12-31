@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tether | PRIME X</title>
+  <meta name="description" content="Tether — Native-window Android app runner for Windows 10/11 powered by QEMU WHPX, Direct3D 11 multi-window compositor, Rust, and Tauri v2." />
+  <meta property="og:title" content="Tether | PRIME X" />
+  <meta property="og:description" content="Run Android apps in standalone, resizable native Windows 10/11 windows with no Android home screen or tablet frame." />
+  <meta property="og:image" content="/tether.png" />
+  <link rel="icon" type="image/png" href="/prime_x_favicon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff1e1e" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/css/index.css">
+</head>
+<body class="app-page-body">
+  <div class="app-page-container reveal visible">
+    <a href="/index.html?expanded=true" class="back-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Return to PRIME X
+    </a>
+
+    <div class="app-page-header">
+      <img src="/tether.png" alt="Tether Icon" class="app-page-icon" />
+      <h1 class="gradient-text-alt">Tether</h1>
+      <div class="app-meta-row">
+        <span class="category">Desktop Runtime</span>
+        <span class="app-version-badge">v0.1.0 &bull; Windows 10/11 (3.5 MB Installer)</span>
+      </div>
+    </div>
+
+    <div class="app-page-content">
+      <h2>How It Works</h2>
+      <p><strong>Tether</strong> runs Android apps inside a self-contained, headless Android-x86_64 VM (QEMU + Windows Hypervisor Platform) and renders each app in its own standalone, resizable native Windows 10/11 window—with no Android home screen, tablet frame, or single-window player.</p>
+
+      <div class="app-specs-grid">
+        <div class="app-spec-item">
+          <span class="app-spec-label">Platform</span>
+          <span class="app-spec-value">Windows 10 / 11 (x64)</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Version</span>
+          <span class="app-spec-value">v0.1.0 (~3.5 MB NSIS)</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Core Stack</span>
+          <span class="app-spec-value">Rust + Win32 + D3D11</span>
+        </div>
+        <div class="app-spec-item">
+          <span class="app-spec-label">Launcher</span>
+          <span class="app-spec-value">Tauri v2 + React + TS</span>
+        </div>
+      </div>
+
+      <div class="feature-bullets">
+        <div class="bullet-item"><strong>1. Per-App Native Windows:</strong> Every Android app opens in its own Win32 + Direct3D 11 window (<code>tether-compositor</code>) with taskbar icons, Alt-Tab support, DPI-aware resizing, rotate/screenshot toolbar, and Desktop/Start Menu shortcuts.</div>
+        <div class="bullet-item"><strong>2. APK &amp; XAPK Sideloading:</strong> Drag-and-drop <code>.apk</code> or split <code>.xapk</code> bundles into the Tether Launcher or directly onto any running Tether window, plus optional Windows <code>.apk</code> file association.</div>
+        <div class="bullet-item"><strong>3. Two-Way Clipboard, Audio &amp; Input:</strong> Focus-triggered clipboard sync, drag-and-drop file transfer to <code>/sdcard/Download/</code>, bidirectional QEMU audio, XInput gamepad passthrough, and customizable WASD/mouse-to-touch keymapper (<code>F8</code>).</div>
+        <div class="bullet-item"><strong>4. Configurable FPS Limiter &amp; Dev Suite:</strong> Cap streaming at 15–120 FPS or Unlimited, plus built-in ADB bridge (<code>127.0.0.1:15555</code>), APK Inspector (<code>aapt2</code>), and Live Logcat viewer.</div>
+      </div>
+
+      <div class="premium-notice" style="margin: 2rem 0; padding: 1rem 1.25rem; border-left: 3px solid #ff1e1e; background: rgba(255, 30, 30, 0.06); color: #cbd5e1;">
+        Requires Windows Hypervisor Platform (<code>HypervisorPlatform</code>), QEMU for Windows, Android Platform-Tools, and an Android-x86_64 / BlissOS 14 image. Full setup guide is available on GitHub.
+      </div>
+
+      <div class="app-page-actions">
+        <a href="/downloads/Tether-Launcher-0.1.0-x64-setup.exe" download="Tether-Launcher-0.1.0-x64-setup.exe" class="btn-primary ripple download-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+          Download Windows Installer (.exe &bull; 3.5 MB)
+        </a>
+        <a href="https://github.com/A-PRAVEEN2006/Tether" target="_blank" rel="noopener noreferrer" class="btn-secondary ripple github-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/js/app-page.js"></script>
+</body>
+</html>

@@ -22,6 +22,10 @@ export default defineConfig({
         auramax: resolve(__dirname, 'auramax.html'),
         foodlens: resolve(__dirname, 'foodlens.html'),
         psira: resolve(__dirname, 'psira.html'),
+        ryomenos: resolve(__dirname, 'ryomenos.html'),
+        tether: resolve(__dirname, 'tether.html'),
+        mirro: resolve(__dirname, 'mirro.html'),
+        doraemon: resolve(__dirname, 'doraemon.html'),
         portfolio: resolve(__dirname, 'portfolio.html')
       }
     }
